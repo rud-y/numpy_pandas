@@ -16,8 +16,19 @@ transactions["time_to_the_latest_date"] = transactions["date"].max() - transacti
 #--- Add 3 weeks to the time_to_the_latest_date?
 #--- Calc weeks_to_latest_date ( div by 7 )
 
-transactions.assign(time_to_the_latest_date=pd.to_timedelta(30, unit="D") +  transactions["time_to_the_latest_date"], weeks_to_the_latest_date=(lambda x: x["time_to_the_latest_date"].dt.days / 7)).head()
+print(" >>> Transactions after adding >time_to_the_latest_date< and >weeks_to_the_latest_date< columns::")
+print(transactions.assign(time_to_the_latest_date=pd.to_timedelta(30, unit="D") +  transactions["time_to_the_latest_date"], weeks_to_the_latest_date=(lambda x: x["time_to_the_latest_date"].dt.days / 7)).head())
+
+print(transactions["time_to_the_latest_date"].dt.tz_localize())
+
+print("=== === === ===")
+transactions.info(memory_usage="deep")
+
+transactions_47_store = transactions.loc[transactions["store_nbr"]==47, ["date","transactions"]].set_index("date")
 
 
+#--- Plot transactions 90 day moving average  for store 47 !!!
+(transactions_47_store.assign(trans_rolling_avg_90=transactions_47_store.rolling(90).mean()).drop(columns=["transactions"]).plot())
+transactions_47_store.plot()
 
 #%%
