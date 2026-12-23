@@ -9,7 +9,7 @@ retail["date"] = pd.to_datetime(retail["date"])
 retail.info(memory_usage="deep")
 # retail.groupby(retail["date"].dt.year).agg({"sales": "sum"})
 
-# retail.resample("M", on="date")["sales"].sum()
+ret = retail.resample("M", on="date")["sales"].sum().head(7)
 
 #--OR---
 retail.set_index("date")["sales"].resample("ME").sum()
